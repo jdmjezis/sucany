@@ -830,7 +830,7 @@
 
         const keys = [
           'grinder', 'marcus', 'stick', 'ttcko', 'allsam', 'alena', 'fero', 'laura', 'zuzka',
-          'obsluha', 'peso', 'knyhovnicka', 'ema', 'nina', 'vajda', 'sydney',
+          'obsluha', 'peso', 'mcdonald', 'knyhovnicka', 'ema', 'nina', 'vajda', 'sydney',
           'dutinky', 'mapek', 'litharass', 'olkobolko', 'makla', 'mijan', 'tooki', 'yebeq', 'czechiaa'
         ];
         const exts = ['png', 'jpg', 'jpeg', 'webp'];
@@ -1040,11 +1040,9 @@
         for (let r = 0; r < MAP_ROWS; r++) {
           for (let c = 0; c <= 4; c++) {
             if (mapGrid[r][c] !== T.GRASS) continue;
-            // Voľné čistinky okolo Laury (r=5..8, c=1..3), kôpky káblov (r=18..19, c=2..4) a vstupu z ulice (r=21..22, c=2..4)
             if (r >= 5 && r <= 8 && c >= 1 && c <= 3) continue;
             if (r >= 18 && r <= 19 && c >= 2 && c <= 4) continue;
             if (r >= 21 && r <= 22 && c >= 2 && c <= 4) continue;
-            // Husté šachovnicové rozmiestnenie stromov s prechodnými lesnými cestičkami
             if (c === 0 || (r % 2 === 1 && c % 2 === 1)) {
               mapGrid[r][c] = T.TREE;
             }
@@ -1411,7 +1409,7 @@
         },
         {
           id: 'obsluha_mcdonald',
-          portraitKey: 'peso',
+          portraitKey: 'mcdonald',
           name: 'Obsluha McDonald’s',
           role: 'McDonald’s Sučany',
           x: 28.0 * TILE_SIZE,
@@ -1810,7 +1808,6 @@
         pCtx.fillStyle = '#070b14';
         pCtx.fillRect(0, 0, pCanvas.width, pCanvas.height);
 
-        // Jemná pomocná mriežka plátna
         pCtx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
         pCtx.lineWidth = 1;
         for (let gx = 0; gx < pCanvas.width; gx += 40) {
@@ -4136,7 +4133,7 @@
           });
         } else if (npc.id === 'obsluha_mcdonald') {
           openDialog({
-            portraitKey: 'peso',
+            portraitKey: 'mcdonald',
             speaker: 'Obsluha McDonald’s',
             role: 'McDonald’s Sučany',
             text: 'Vitajte v McDonald’s Sučany! Kuchyňa sa práve rozbieha.',
@@ -4325,7 +4322,7 @@
           },
           {
             title: '2. Poraz Pacienta Marcusa (Izba 107)',
-            desc: 'Vojdi do Izby 107 a vyhraj pästný súboj nad Marcusom.',
+            desc: 'Vojdi do Izby 107 a vyhraj pästný súboj nad Marcusom (vyžaduje Steroidy).',
             done: gameState.marcusDefeated,
             locked: false
           },
@@ -4514,7 +4511,6 @@
             : 'Zdvihol si kryt, ale bez Steroidov si Marcusa vôbec neohrozil (0 DMG)! ';
         }
 
-        // Bez použitia Steroidov od Doktora Allsama sa súboj nedá vyhrať
         if (!hasSteroids) {
           combatState.marcusHp = Math.max(1, combatState.marcusHp - playerDmg);
           combatState.animPhase += 1.5;
@@ -4810,7 +4806,6 @@
               ctx.fillRect(x + 13, y + 8, 18, 9);
             }
           } else if (r === 28 && c === 19) {
-            // Grafický počítač v R-Comp pre kreslenie obrázka na USB kľúč pre Yebeqa
             ctx.fillStyle = '#09090b';
             ctx.fillRect(x + 11, y + 6, 22, 13);
             ctx.fillStyle = '#f472b6';
@@ -5389,7 +5384,6 @@
 
         drawFountainObject();
 
-        // Kôpka medených káblov v západnom lese (dá sa vziať až po prvej interakcii s Tookim)
         if (!gameState.copperCablesStolen && !gameState.cablesStripped && !gameState.tookiQuestDone) {
           const ccx = 3.2 * TILE_SIZE;
           const ccy = 18.5 * TILE_SIZE;
@@ -5424,7 +5418,6 @@
           ctx.fillText(label, ccx, ccy - 14);
         }
 
-        // Doručený výherný automat v Izbe 108 (Makla)
         if (gameState.slotDeliveredToMakla && !gameState.maklaGone) {
           const mx = 27.2 * TILE_SIZE;
           const my = 11.4 * TILE_SIZE;
@@ -5440,7 +5433,6 @@
           ctx.fillText('777', mx + 22, my + 18);
         }
 
-        // Činky ukradnuté z Gymu, ktoré ostanú v Izbe 110 (Mijan)
         if (gameState.weightsDeliveredToMijan || gameState.mijanQuestDone) {
           const wx = 39.2 * TILE_SIZE;
           const wy = 11.6 * TILE_SIZE;
@@ -5451,7 +5443,6 @@
           ctx.fillRect(wx + TILE_SIZE - 9, wy + 12, 5, 18);
         }
 
-        // Klietka so Sydney Sweeny na mape
         if (!gameState.sydneyRescuedToMapek) {
           const cx = 71.5 * TILE_SIZE;
           const cy = 15.5 * TILE_SIZE;
@@ -5476,7 +5467,6 @@
           ctx.fillText(cLabel, cx, cy - 36);
         }
 
-        // Kniha o výrobe látky Plastik v Knižnici Sučany (r = 26, c = 34)
         {
           const bx = 34.5 * TILE_SIZE;
           const by = 26.5 * TILE_SIZE;
@@ -5506,7 +5496,6 @@
           ctx.fillText(bLabel, bx, by - 16);
         }
 
-        // Označenie grafického PC v R-Comp pre Yebeqa
         if (!gameState.yebeqQuestDone) {
           const ypx = 19.5 * TILE_SIZE;
           const ypy = 28.0 * TILE_SIZE;
@@ -5623,7 +5612,6 @@
           }
         }
 
-        // Nápis nad budovou "Psychiatria Sučany"
         ctx.fillStyle = '#e3ddd3';
         ctx.strokeStyle = '#4a4640';
         ctx.lineWidth = 2.4;
@@ -5637,7 +5625,6 @@
         ctx.textAlign = 'center';
         ctx.fillText('Psychiatria Sučany', 21 * TILE_SIZE, 13.7 * TILE_SIZE + 19);
 
-        // Štítky jednotlivých izieb od 100 do 112
         const roomLabels = [
           [20.5, 6.2, 'IZBA 100'],
           [25.5, 6.2, 'IZBA 101 (WC)'],
@@ -5668,7 +5655,6 @@
           ctx.fillText(rText, rc * TILE_SIZE, rr * TILE_SIZE + 12);
         }
 
-        // Označenie kancelárie riaditeľa kliniky
         ctx.fillStyle = '#fef3c7';
         ctx.strokeStyle = '#d97706';
         ctx.lineWidth = 1.8;
@@ -5680,7 +5666,6 @@
         ctx.font = '800 9px Inter, sans-serif';
         ctx.fillText('👔 RIADITEĽ CZECHIAA', 8.5 * TILE_SIZE, 6.2 * TILE_SIZE + 14);
 
-        // Nápisy na vonkajších budovách popri hlavnej ulici
         const shopSigns = [
           [8.5, 23.05, 5.8, 'POTRAVINY ŠTIAVNIČKA', '#385941', '#14532d'],
           [17.5, 23.05, 4.6, '🕹️ R-COMP HERŇA', '#1d4ed8', '#1e3a8a'],
@@ -5703,7 +5688,6 @@
           ctx.fillText(label, sc * TILE_SIZE, sr * TILE_SIZE + 15);
         }
 
-        // Nápis nad hydrantu
         const hx = 35.5 * TILE_SIZE;
         const hy = 18.0 * TILE_SIZE;
         ctx.font = '800 10px Inter, sans-serif';
@@ -5722,7 +5706,6 @@
         ctx.textAlign = 'center';
         ctx.fillText(hLabel, hx, hy - 3);
 
-        // Pouličné lampy popri chodníku
         const lamps = [
           [19.2 * TILE_SIZE, 16.5 * TILE_SIZE],
           [22.8 * TILE_SIZE, 16.5 * TILE_SIZE],
@@ -6362,7 +6345,6 @@
         document.getElementById('btnCloseOlkoQuiz').onclick = closeOlkoQuizModal;
         document.getElementById('btnCloseYebeqPaint').onclick = closeYebeqPaintModal;
 
-        // Ovládanie veľkého maliarskeho plátna pre Yebeqa v R-Comp
         const ypCanvas = document.getElementById('yebeqPaintCanvas');
         if (ypCanvas) {
           const ypCtx = ypCanvas.getContext('2d');
@@ -6669,7 +6651,6 @@
           }
         });
 
-        // Minihra výherného automatu u Maklu s animovaným točením valcov
         const maklaSymbols = ['🍒', '🍋', '🔔', '💎', '7'];
         let maklaReelTimers = [];
 
@@ -6905,18 +6886,16 @@
       bindUIEvents();
       updateHUD();
 
-      const LOCKED_BUILD_MARCUS_STEROIDS = Object.freeze({
-        version: 'psychiatria-sucany-rooms-100-west-forest-czechiaa-laura-olkobolko-yebeq-marcus-steroids-v11-locked',
+      const LOCKED_BUILD_SUCANY_BETA = Object.freeze({
+        version: 'sucany-beta-complete-build',
         lockedAt: '2026-12-15',
         roomsNumberedFrom100: true,
         denseWalkableWestForest: true,
         czechiaaLauraSavoQuest: true,
-        lauraKnockoutSeconds: 180,
-        lauraReturnsToRoom100: true,
         olkobolkoLibraryBookAnd12Quiz: true,
         yebeqRcompPaintUsbQuest: true,
         marcusUnbeatableWithoutAllsamSteroids: true,
-        backupSaved: true,
+        separateMcdonaldPortrait: true,
         finalLocked: true
       });
       Object.freeze(T);
@@ -6926,7 +6905,7 @@
       Object.freeze(OLKO_QUIZ_QUESTIONS);
       mapGrid.forEach((row) => Object.freeze(row));
       Object.freeze(mapGrid);
-      Object.freeze(LOCKED_BUILD_MARCUS_STEROIDS);
+      Object.freeze(LOCKED_BUILD_SUCANY_BETA);
 
       openDialog({
         portraitKey: 'grinder',
